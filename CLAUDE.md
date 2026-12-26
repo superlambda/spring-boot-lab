@@ -13,8 +13,7 @@ The user's emphasis: they want to preserve the "手感" (hands-on feel) of writi
 - A hand-written Spring Boot lab based on the 20 interview examples doc (`docs/interview/spring-boot-interview-20-examples.md`, Chinese).
 - Baseline: Spring Boot 4.2.1 (parent/BOM), Java 21 (`java.version=21`; doc examples are Java 17+ compatible), Maven 3.10+.
 - Local JDKs are Oracle 26 / Homebrew 27; Maven compiles with release 21.
-- Root `pom.xml` is the doc's "公共最小底座": `spring-boot-starter` + `spring-boot-starter-test`, meant to be copied per experiment when the user creates them. It is a template only: do not make it the parent of all experiments or add shared dependencies to it. An optional batch-run aggregator would be a separate POM with only `<modules>`, no parent and no dependencies.
-- Docker is available locally (needed by `ex15-c` Testcontainers; it may be skipped if unavailable).
+- Root `pom.xml` is an aggregator only (`<packaging>pom</packaging>` + `<modules>`, no parent, no dependencies) so VS Code imports all experiments and Maven can batch-build them. Each experiment's own `pom.xml` (e.g. `ex01-a/pom.xml`) is the doc's "公共最小底座" (`spring-boot-starter` + `spring-boot-starter-test`) copied with its own `artifactId`; when a new experiment is added, its module entry must be added to the root `<modules>`.- Docker is available locally (needed by `ex15-c` Testcontainers; it may be skipped if unavailable).
 
 ## Commands
 
@@ -25,6 +24,10 @@ mvn -f exNN-x/pom.xml test        # run one experiment project once it exists
 ```
 
 There is no lint step configured. Validate the POM with `mvn validate`.
+
+## Commit message rule
+
+Do **not** add `Co-Authored-By: Claude Code <noreply@anthropic.com>` or any similar AI attribution / "Generated with Claude Code" lines to commit messages. The user explicitly does not want them.
 
 ## Experiment structure and isolation rules
 

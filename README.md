@@ -10,12 +10,9 @@
 
 ## 当前初始化
 
-根目录 `pom.xml` 是文档中“独立实验公共 Maven 底座”的最小版本，只包含：
-
-- `spring-boot-starter`
-- `spring-boot-starter-test`（test scope）
-
-具体实验由自己按文档逐个手写；需要额外依赖（Web、JPA、Security、WebFlux、Actuator 等）时再加，不要把全部 starter 塞进同一个工程。
+- 根目录 `pom.xml` 是只做聚合的 POM（`<packaging>pom</packaging>` + `<modules>`），用于 VS Code 导入与批量构建，不带 parent 和依赖。
+- 每个实验目录（如 `ex01-a`）的 `pom.xml` 是文档中“独立实验公共 Maven 底座”的最小版本，只包含 `spring-boot-starter` 和 `spring-boot-starter-test`（test scope），需要额外依赖（Web、JPA、Security、WebFlux、Actuator 等）时按实验单独添加。
+- 新增实验时：复制已有实验的 `pom.xml` 并把 `artifactId` 改成目录名，同时在根 `pom.xml` 的 `<modules>` 里加入 `<module>exNN-x</module>`。
 
 ## 运行方式
 
