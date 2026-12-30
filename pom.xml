@@ -8,5 +8,8 @@
 	<packaging>pom</packaging>
 	<modules>
 		<module>ex01-a</module>
+		<module>ex01-b</module>
+		<module>ex01-c</module>
+		<module>ex01-d</module>
 	</modules>
 </project>
