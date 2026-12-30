@@ -11,5 +11,8 @@
 		<module>ex01-b</module>
 		<module>ex01-c</module>
 		<module>ex01-d</module>
+		<module>ex02-a</module>
+		<module>ex02-b</module>
+		<module>ex02-c</module>
 	</modules>
 </project>
