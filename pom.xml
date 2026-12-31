@@ -14,5 +14,12 @@
 		<module>ex02-a</module>
 		<module>ex02-b</module>
 		<module>ex02-c</module>
+		<module>ex03-a</module>
+		<module>ex03-b</module>
+		<module>ex03-c</module>
+		<module>ex04-a</module>
+		<module>ex04-b</module>
+		<module>ex04-c</module>
+		<module>ex04-d</module>
 	</modules>
 </project>
