@@ -21,5 +21,8 @@
 		<module>ex04-b</module>
 		<module>ex04-c</module>
 		<module>ex04-d</module>
+		<module>ex05-a</module>
+		<module>ex05-b</module>
+		<module>ex05-c</module>
 	</modules>
 </project>
